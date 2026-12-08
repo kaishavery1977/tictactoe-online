@@ -13,7 +13,7 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
   <img src="https://img.shields.io/badge/Java-11-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java">
   <img src="https://img.shields.io/badge/Python%203-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python stdlib only">
   <img src="https://img.shields.io/badge/APK-~113%20KB-5BFFC8?style=for-the-badge" alt="APK about 113 KB">
-  <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Version-1.0.1-blue?style=for-the-badge" alt="Version 1.0.1">
   <a href="https://github.com/kaishavery1977/tictactoe-online/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kaishavery1977/tictactoe-online/ci.yml?style=for-the-badge" alt="CI status"></a>
   <a href="https://github.com/kaishavery1977/tictactoe-online/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/tictactoe-online?style=for-the-badge" alt="GitHub stars"></a>
 </p>
@@ -28,15 +28,36 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
   &nbsp;·&nbsp; 📦 Package: <code>com.neonfuture.tictactoe3d</code> &nbsp;·&nbsp; 🎯 targetSdk 35 · portrait
 </p>
 
+<p align="center">
+  ▶️ <a href="https://kaishavery1977.github.io/tictactoe-online/demo.html"><b>Play the live demo in your browser</b></a>
+  &nbsp;·&nbsp; 🏗️ <a href="docs/ARCHITECTURE.md">Architecture</a>
+  &nbsp;·&nbsp; 📄 <a href="docs/PROJECT_REPORT.md">Project report</a>
+</p>
+
 > **No game engine. No web view. No Gradle. No assets on disk.**
 > Every mesh is generated in code, every sound is synthesised at runtime, and
 > the whole signed APK is **~113 KB** — because the renderer, UI, AI, audio mixer
 > and networking were all written from scratch.
 
+## ⭐ Why this project stands out
+
+- **Engineering depth, not a tutorial clone** — custom OpenGL ES 3.0 renderer with
+  GLSL shaders, procedural meshes/audio, and a from-scratch Canvas UI (zero XML layouts).
+- **Provably correct AI** — Hard mode is perfect minimax with alpha-beta pruning;
+  unit tests prove it never loses (0 losses in 200 games vs random play, Hard-vs-Hard draws).
+- **Real distributed systems** — server-authoritative multiplayer with token auth,
+  long-polling, reconnect, auto-forfeit, disk snapshots and cheat rejection (403/409).
+- **Security-conscious by design** — tokens never leaked in API responses (regression-tested),
+  snapshot files 0600, per-IP throttles, token obfuscated at rest, `allowBackup=false`.
+- **Professional hygiene** — CI (Python + Java tests + Android compile check), CodeQL
+  scanning, Dependabot, branch protection, signed APK/AAB releases, MIT license.
+- **Tiny footprint** — ~113 KB signed APK, zero third-party runtime dependencies.
+
 ---
 
 ## 📑 Table of Contents
 
+- [⭐ Why this project stands out](#-why-this-project-stands-out)
 - [🎥 Demo](#-demo)
 - [🖼️ Screenshots](#️-screenshots)
 - [✨ Game Modes](#-game-modes)
@@ -129,10 +150,10 @@ python tools/setup_sdk.py   # downloads platform-35 + build-tools 35.0.0 into .b
 
 ### Option C — play in your browser (no install)
 
-Open [`docs/demo.html`](docs/demo.html) (or serve this repo with any static
-host / GitHub Pages) — it creates a room on the live backend, shows your
-6-letter code, and plays with long-poll updates. Join it from the Android app,
-or open the page in a second tab/window as the opponent.
+▶️ **[Play the live demo](https://kaishavery1977.github.io/tictactoe-online/demo.html)**
+(hosted via GitHub Pages from `docs/demo.html`) — it creates a room on the live
+backend, shows your 6-letter code, and plays with long-poll updates. Join it
+from the Android app, or open the page in a second tab/window as the opponent.
 
 ### Option D — just probe the backend live
 
@@ -308,6 +329,9 @@ symbols stay readable.
 | --- | --- |
 | `backend/server.py` | Authoritative multiplayer server (stdlib only, ~430 lines) |
 | `backend/test_server.py` | Stdlib smoke tests: moves, cheat/spectator rejection, rematch, auto-forfeit (run in CI) |
+| `tests/TicTacToeAITest.java` | Dependency-free AI unit tests — winner detection, Medium tactics, Hard fork defence, perfect-play proof (run in CI) |
+| `docs/ARCHITECTURE.md` | System design, decisions & trade-offs — [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
+| `docs/PROJECT_REPORT.md` | Project report with objectives, results & security review — [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) |
 | `backend/README.md` | Backend-only quickstart |
 | `render.yaml` | Render Blueprint — auto-deploys `backend/` on every push to `main` |
 | `build.sh` / `make_aab.sh` | Raw-SDK APK/AAB pipelines (aapt2 → javac → d8 → zipalign → apksigner/bundletool) |

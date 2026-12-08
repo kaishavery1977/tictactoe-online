@@ -17,3 +17,40 @@ jobs:
         run: python -m py_compile backend/server.py backend/test_server.py
       - name: Backend smoke tests (moves, cheat rejection, spectator, forfeit)
         run: python backend/test_server.py
+
+  ai-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compile TicTacToeAI + tests
+        run: |
+          mkdir -p .build/test-classes
+          javac -d .build/test-classes \
+            src/com/neonfuture/tictactoe3d/TicTacToeAI.java \
+            tests/TicTacToeAITest.java
+      - name: Run AI unit tests (incl. 200-game perfect-play check)
+        run: java -cp .build/test-classes com.neonfuture.tictactoe3d.TicTacToeAITest
+
+  android-compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Set up Android SDK (platform 35, build-tools 35.0.0)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platforms;android-35 build-tools;35.0.0"
+      - name: Compile all app sources against android.jar
+        run: |
+          mkdir -p .build/test-classes
+          find src -name '*.java' > .build/sources.txt
+          javac --release 11 -encoding UTF-8 -nowarn \
+            -cp "$ANDROID_SDK_ROOT/platforms/android-35/android.jar" \
+            -d .build/test-classes @.build/sources.txt
