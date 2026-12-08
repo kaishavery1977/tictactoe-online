@@ -49,6 +49,7 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
 - [☁️ Deploy the Backend](#️-deploy-the-backend)
 - [⚙️ Configuration](#️-configuration)
 - [📌 Honest Limitations](#-honest-limitations)
+- [📄 License](#-license)
 - [👨‍💻 Author](#-author)
 
 ---
@@ -352,6 +353,10 @@ Backend environment variables (all optional):
 - Stats/leaderboard are **local only**; online results don't feed them (by design).
 - Signed with a **debug keystore** in the build scripts — swap in a release keystore for store publishing.
 - The live backend runs on the Render **free tier** and sleeps when idle (first request ≈ up to 1 min).
+
+## 📄 License
+
+MIT — see [`LICENSE`](LICENSE). © 2026 Kais Havery.
 
 ## 👨‍💻 Author
 
