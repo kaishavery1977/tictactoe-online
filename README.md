@@ -60,13 +60,13 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
   <img src="docs/demo.gif" width="300" alt="Animated tour: menu, local game, online room, VS AI setup, settings, AI-vs-AI result">
 </p>
 
-<p align="center"><i>Screenshot tour of the real build: menu → local duel → online room → VS AI setup → settings/themes → AI-vs-AI draw.</i></p>
+<p align="center"><i>Screenshot tour of the real build: menu → VS AI match with avatar discs → online room → VS AI setup → settings/themes → AI-vs-AI draw.</i></p>
 
 ## 🖼️ Screenshots
 
-| Main menu | Local duel (pass-and-play) |
+| Main menu | VS AI match — avatar discs on the 3D board |
 | :---: | :---: |
-| <img src="docs/images/menu.png" width="260" alt="Main menu"> | <img src="docs/images/gameplay-local.png" width="260" alt="Local duel gameplay"> |
+| <img src="docs/images/menu.png" width="260" alt="Main menu"> | <img src="docs/images/gameplay-vsai.png" width="260" alt="VS AI gameplay with rocket avatar discs"> |
 
 | Online room (server-confirmed moves) | VS AI setup — pick name, icon & difficulty |
 | :---: | :---: |
@@ -101,8 +101,9 @@ leaderboard · resume-last-match after the app closes · procedural music + 11 S
 
 ### Option A — already-built APK
 Grab [**v1.0.0 from GitHub Releases**](https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.0)
-(or [download directly](https://github.com/kaishavery1977/tictactoe-online/releases/download/v1.0.0/TicTacToe3D-NeonFuture.apk)),
-then install:
+(or [download the APK directly](https://github.com/kaishavery1977/tictactoe-online/releases/download/v1.0.0/TicTacToe3D-NeonFuture.apk)).
+The release also contains `TicTacToe3D-NeonFuture-release.aab`, signed with the project's
+release keystore and validated with bundletool, ready for Play Console upload. Then install:
 
 ```bash
 adb install -r TicTacToe3D-NeonFuture.apk
