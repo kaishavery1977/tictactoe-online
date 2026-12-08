@@ -47,10 +47,19 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           packages: "platforms;android-35 build-tools;35.0.0"
-      - name: Compile all app sources against android.jar
+      - name: Generate R.java and compile all app sources
         run: |
-          mkdir -p .build/test-classes
-          find src -name '*.java' > .build/sources.txt
+          BT="$ANDROID_SDK_ROOT/build-tools/35.0.0"
+          PLATFORM="$ANDROID_SDK_ROOT/platforms/android-35/android.jar"
+          mkdir -p .build/gen .build/test-classes
+          # The app references the generated R class; produce it exactly like
+          # build.sh does (aapt2 compile + link, --java emits R.java).
+          "$BT/aapt2" compile --dir res -o .build/res.zip
+          "$BT/aapt2" link \
+            -o .build/test.apk -I "$PLATFORM" --manifest AndroidManifest.xml \
+            -R .build/res.zip --java .build/gen \
+            --min-sdk-version 26 --target-sdk-version 35 \
+            --version-code 1 --version-name 1.0.0 --auto-add-overlay
+          find src .build/gen -name '*.java' > .build/sources.txt
           javac --release 11 -encoding UTF-8 -nowarn \
-            -cp "$ANDROID_SDK_ROOT/platforms/android-35/android.jar" \
-            -d .build/test-classes @.build/sources.txt
+            -cp "$PLATFORM" -d .build/test-classes @.build/sources.txt
