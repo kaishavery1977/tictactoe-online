@@ -4,5 +4,7 @@
 *.idsig
 *.avif
 *.mp4
+!docs/demo.mp4
+!docs/demo.webm
 __pycache__/
 .venv/

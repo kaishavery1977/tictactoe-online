@@ -14,6 +14,13 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
   <img src="https://img.shields.io/badge/Python%203-stdlib%20only-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python stdlib only">
   <img src="https://img.shields.io/badge/APK-~113%20KB-5BFFC8?style=for-the-badge" alt="APK about 113 KB">
   <img src="https://img.shields.io/badge/Version-1.0.0-blue?style=for-the-badge" alt="Version 1.0.0">
+  <a href="https://github.com/kaishavery1977/tictactoe-online/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/kaishavery1977/tictactoe-online/ci.yml?style=for-the-badge" alt="CI status"></a>
+  <a href="https://github.com/kaishavery1977/tictactoe-online/stargazers"><img src="https://img.shields.io/github/stars/kaishavery1977/tictactoe-online?style=for-the-badge" alt="GitHub stars"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kaishavery1977/tictactoe-online/releases/download/v1.0.0/TicTacToe3D-NeonFuture.apk"><b>⬇️ Download the APK (v1.0.0)</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.0">Release notes</a>
 </p>
 
 <p align="center">
@@ -92,8 +99,9 @@ leaderboard · resume-last-match after the app closes · procedural music + 11 S
 ## 🚀 Play It
 
 ### Option A — already-built APK
-Build it yourself (Option B, ~1 minute) or grab a build from GitHub **Releases**
-when published, then:
+Grab [**v1.0.0 from GitHub Releases**](https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.0)
+(or [download directly](https://github.com/kaishavery1977/tictactoe-online/releases/download/v1.0.0/TicTacToe3D-NeonFuture.apk)),
+then install:
 
 ```bash
 adb install -r TicTacToe3D-NeonFuture.apk
@@ -267,7 +275,7 @@ symbols stay readable.
 
 ## 🗂️ Source Map — what every file does
 
-**Android app** (`src/com/neonfuture/tictactoe3d/`, ~8,000 lines of Java)
+**Android app** (`src/com/neonfuture/tictactoe3d/`, ~7,000 lines of Java)
 
 | File | Role |
 | --- | --- |
@@ -290,6 +298,7 @@ symbols stay readable.
 | File | Role |
 | --- | --- |
 | `backend/server.py` | Authoritative multiplayer server (stdlib only, ~430 lines) |
+| `backend/test_server.py` | Stdlib smoke tests: moves, cheat/spectator rejection, rematch, auto-forfeit (run in CI) |
 | `backend/README.md` | Backend-only quickstart |
 | `render.yaml` | Render Blueprint — auto-deploys `backend/` on every push to `main` |
 | `build.sh` / `make_aab.sh` | Raw-SDK APK/AAB pipelines (aapt2 → javac → d8 → zipalign → apksigner/bundletool) |
