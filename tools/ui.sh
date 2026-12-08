@@ -2,7 +2,9 @@
 # Dev-only helper: taps by design coordinate or cell index using the layout
 # values the running app reports on logcat.
 set -euo pipefail
-export PATH="$PATH:/c/Users/kaish/AppData/Local/Microsoft/WinGet/Packages/Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe/platform-tools"
+# adb must be on PATH (Android platform-tools). If yours lives at the Windows
+# WinGet path below, uncomment and adjust to your username:
+# export PATH="$PATH:/c/Users/<you>/AppData/Local/Microsoft/WinGet/Packages/Google.PlatformTools_Microsoft.Winget.Source_8wekyb3d8bbwe/platform-tools"
 
 cmd="${1:-sync}"
 line="$(adb logcat -d -s NeonUi:D | grep 'NeonUi' | tail -1)"

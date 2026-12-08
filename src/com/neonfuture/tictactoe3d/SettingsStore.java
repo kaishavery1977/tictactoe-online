@@ -2,6 +2,10 @@ package com.neonfuture.tictactoe3d;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.util.Base64;
+
+import java.nio.charset.StandardCharsets;
+import java.security.SecureRandom;
 
 /** Persisted user preferences. */
 public final class SettingsStore {
@@ -9,9 +13,48 @@ public final class SettingsStore {
     private static final String FILE = "neon_settings";
 
     private final SharedPreferences sp;
+    private final byte[] deviceSecret;
 
     public SettingsStore(Context context) {
         sp = context.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        // Per-install random key used to obfuscate the online room token at
+        // rest. Combined with allowBackup=false in the manifest, a pulled
+        // SharedPreferences file no longer yields a usable token.
+        String stored = sp.getString("deviceSecret", "");
+        if (stored == null || stored.isEmpty()) {
+            byte[] fresh = new byte[32];
+            new SecureRandom().nextBytes(fresh);
+            deviceSecret = fresh;
+            sp.edit().putString("deviceSecret",
+                    Base64.encodeToString(fresh, Base64.NO_WRAP)).apply();
+        } else {
+            byte[] decoded;
+            try { decoded = Base64.decode(stored, Base64.NO_WRAP); }
+            catch (IllegalArgumentException e) { decoded = new byte[0]; }
+            deviceSecret = decoded;
+        }
+    }
+
+    /** XOR-obfuscate a secret with the device key (reversible only on-device). */
+    private String obfuscate(String value) {
+        if (value == null || value.isEmpty() || deviceSecret.length == 0) return value;
+        byte[] in = value.getBytes(StandardCharsets.UTF_8);
+        byte[] out = new byte[in.length];
+        for (int i = 0; i < in.length; i++) out[i] = (byte) (in[i] ^ deviceSecret[i % deviceSecret.length]);
+        return "x1:" + Base64.encodeToString(out, Base64.NO_WRAP);
+    }
+
+    private String deobfuscate(String stored) {
+        if (stored == null || stored.isEmpty()) return "";
+        if (deviceSecret.length == 0 || !stored.startsWith("x1:")) return stored; // legacy plain value
+        try {
+            byte[] in = Base64.decode(stored.substring(3), Base64.NO_WRAP);
+            byte[] out = new byte[in.length];
+            for (int i = 0; i < in.length; i++) out[i] = (byte) (in[i] ^ deviceSecret[i % deviceSecret.length]);
+            return new String(out, StandardCharsets.UTF_8);
+        } catch (IllegalArgumentException e) {
+            return "";
+        }
     }
 
     public int theme() {
@@ -146,7 +189,7 @@ public final class SettingsStore {
     }
 
     public String onlineToken() {
-        return sp.getString("olToken", "");
+        return deobfuscate(sp.getString("olToken", ""));
     }
 
     public String onlineRole() {
@@ -155,7 +198,7 @@ public final class SettingsStore {
 
     public void setOnlineSession(String code, String token, String role) {
         sp.edit().putString("olCode", code == null ? "" : code)
-                .putString("olToken", token == null ? "" : token)
+                .putString("olToken", obfuscate(token))
                 .putString("olRole", role == null ? "" : role).apply();
     }
 

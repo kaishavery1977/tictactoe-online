@@ -31,7 +31,8 @@ class BackendTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         env = dict(os.environ, PORT=str(PORT), CREATE_COOLDOWN="0",
-                   SPECTATE_COOLDOWN="0", FORFEIT_STALE="2", SNAPSHOT_EVERY="3600")
+                   SPECTATE_COOLDOWN="0", JOIN_COOLDOWN="0",
+                   FORFEIT_STALE="2", SNAPSHOT_EVERY="3600")
         cls.proc = subprocess.Popen(
             [sys.executable, os.path.join(os.path.dirname(__file__), "server.py")],
             env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -77,6 +78,13 @@ class BackendTest(unittest.TestCase):
         s, _ = call(f"/rooms/{code}/profile", {"token": sp["token"], "name": "HAX"}, expect=403)
         s, st = call(f"/rooms/{code}?token={sp['token']}")
         self.assertEqual(st["spectators"], 1)
+
+    def test_state_never_leaks_tokens(self):
+        code, tokx, toko = self.make_room()
+        _, st = call(f"/rooms/{code}?token={tokx}")
+        raw = json.dumps(st)
+        self.assertNotIn(tokx, raw); self.assertNotIn(toko, raw)
+        self.assertNotIn("tokens", st)
 
     def test_long_poll_and_rematch(self):
         code, tokx, toko = self.make_room()

@@ -20,6 +20,7 @@ FORFEIT_STALE = float(os.environ.get("FORFEIT_STALE", "90"))
 MAX_ROOMS = int(os.environ.get("MAX_ROOMS", "300"))
 CREATE_COOLDOWN = float(os.environ.get("CREATE_COOLDOWN", "3"))
 SPECTATE_COOLDOWN = float(os.environ.get("SPECTATE_COOLDOWN", "2"))
+JOIN_COOLDOWN = float(os.environ.get("JOIN_COOLDOWN", "1"))  # seats: anti code-guessing
 # Persistence: rooms survive a process restart (deploy) via a periodic dump.
 # The free-tier filesystem is ephemeral per instance — full spin-downs need an
 # external store; this covers the common "Render restarted for a deploy" case.
@@ -29,6 +30,7 @@ SNAPSHOT_EVERY = float(os.environ.get("SNAPSHOT_EVERY", "20"))
 ROOMS = {}
 _last_create = {}    # ip -> ts  (per-IP throttles, pruned in cleanup)
 _last_spectate = {}  # ip -> ts
+_last_join = {}      # ip -> ts
 LOCK = threading.Lock()
 
 def now(): return time.time()
@@ -72,6 +74,9 @@ def pub_player(p):
             "connected": (now() - p["lastSeen"]) < PRESENCE_WINDOW}
 
 def state(room, my_role=None):
+    """Public room view. NOTE: deliberately contains NO tokens — room
+    tokens must never leave the creating/joining response. The `tokens`
+    map is only ever written into the on-disk snapshot."""
     return {
         "code": room["code"],
         "status": room["status"],
@@ -243,6 +248,13 @@ class H(BaseHTTPRequestHandler):
                 room = ROOMS.get(code)
                 if not room: return self._json(404, {"error": "room not found"})
                 if action == "join":
+                    # Throttle seat-taking: slows brute-force guessing of
+                    # 6-char room codes.
+                    ip = client_ip(self.headers, self.client_address)
+                    t = now()
+                    if t - _last_join.get(ip, 0) < JOIN_COOLDOWN:
+                        return self._json(429, {"error": "slow down"})
+                    _last_join[ip] = t
                     if room["players"]["O"] is not None:
                         # allow reconnect: if same token slot? no — slot taken
                         return self._json(409, {"error": "room full"})
@@ -376,15 +388,25 @@ def cleanup():
                     ROOMS.pop(c, None)
             # Keep the throttle dicts bounded too.
             cutoff = now() - 300.0
-            for d in (_last_create, _last_spectate):
+            for d in (_last_create, _last_spectate, _last_join):
                 for ip in [ip for ip, t in d.items() if t < cutoff]:
                     d.pop(ip, None)
 
 def write_snapshot():
-    """Dump all rooms to disk atomically. Must be called with LOCK held."""
+    """Dump all rooms to disk atomically. Must be called with LOCK held.
+
+    The snapshot contains room tokens, so the temp file is created 0600
+    and fsynced before the atomic rename."""
     tmp = SNAPSHOT_PATH + ".tmp"
-    with open(tmp, "w") as f:
-        json.dump({"rooms": ROOMS}, f)
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    try:
+        with os.fdopen(fd, "w") as f:
+            json.dump({"rooms": ROOMS}, f)
+            f.flush(); os.fsync(f.fileno())
+    except Exception:
+        try: os.close(fd)
+        except Exception: pass
+        raise
     os.replace(tmp, SNAPSHOT_PATH)
 
 def snapshotter():
