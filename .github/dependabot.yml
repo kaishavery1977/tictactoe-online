@@ -1,0 +1,14 @@
+version: 2
+updates:
+  # Keep the CI action pins (checkout / setup-python) current.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: weekly
+
+  # backend/requirements.txt is intentionally empty (stdlib-only server);
+  # this just guards the day a real dependency appears.
+  - package-ecosystem: "pip"
+    directory: "/backend"
+    schedule:
+      interval: weekly

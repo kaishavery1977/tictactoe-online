@@ -127,7 +127,14 @@ python tools/setup_sdk.py   # downloads platform-35 + build-tools 35.0.0 into .b
 > The debug keystore is auto-generated at `.build/debug.keystore` — swap in a
 > release keystore in `build.sh` / `make_aab.sh` for store publishing.
 
-### Option C — just try the backend live
+### Option C — play in your browser (no install)
+
+Open [`docs/demo.html`](docs/demo.html) (or serve this repo with any static
+host / GitHub Pages) — it creates a room on the live backend, shows your
+6-letter code, and plays with long-poll updates. Join it from the Android app,
+or open the page in a second tab/window as the opponent.
+
+### Option D — just probe the backend live
 
 The multiplayer server is already deployed. Hit
 [`/health`](https://tictactoe-online-3t9c.onrender.com/health) — on the Render
