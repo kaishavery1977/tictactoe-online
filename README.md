@@ -317,6 +317,8 @@ symbols stay readable.
 | `GameUiView.java` | **Every** screen, HUD, overlay, dialog and touch hit-test (no XML layouts) |
 | `Game.java` | State machine: screens, rounds, scores, turns, AI scheduling, session save/resume, online sync |
 | `TicTacToeAI.java` | Easy / Medium / Hard (minimax) opponents |
+| `TicTacToeRules.java` | Pure board rules (winner / winning line / full-board), Android-free and unit-tested |
+| `GameText.java` | Pure formatting helpers (clamp01, name sanitising, MM:SS timer), unit-tested |
 | `OnlineClient.java` | HTTP client for the authoritative room backend |
 | `AudioEngine.java` | Procedural music loop + 11 synthesised SFX, independent music/SFX volumes |
 | `StatsStore.java` | Matches, wins, streaks, per-difficulty records, history, leaderboard (`SharedPreferences`) |
@@ -330,6 +332,7 @@ symbols stay readable.
 | `backend/server.py` | Authoritative multiplayer server (stdlib only, ~430 lines) |
 | `backend/test_server.py` | Stdlib smoke tests: moves, cheat/spectator rejection, rematch, auto-forfeit (run in CI) |
 | `tests/TicTacToeAITest.java` | Dependency-free AI unit tests — winner detection, Medium tactics, Hard fork defence, perfect-play proof (run in CI) |
+| `tests/GameTextTest.java` | Dependency-free tests for `GameText` / `TicTacToeRules` helpers (run in CI) |
 | `docs/ARCHITECTURE.md` | System design, decisions & trade-offs — [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) |
 | `docs/PROJECT_REPORT.md` | Project report with objectives, results & security review — [`docs/PROJECT_REPORT.md`](docs/PROJECT_REPORT.md) |
 | `backend/README.md` | Backend-only quickstart |

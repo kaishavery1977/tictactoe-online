@@ -489,14 +489,14 @@ public final class Game {
         audio.play(symbol == SYM_X ? AudioEngine.PLACE_X : AudioEngine.PLACE_O, 0.95f);
         haptics.place();
 
-        winLine = TicTacToeAI.winningLine(cells);
+        winLine = TicTacToeRules.winningLine(cells);
         if (winLine != null) {
             winner = symbol;
             winAt = now;
             if (symbol == SYM_X) scoreX++;
             else scoreO++;
             onMatchEnded();
-        } else if (TicTacToeAI.isFull(cells)) {
+        } else if (TicTacToeRules.isFull(cells)) {
             winner = DRAW;
             winAt = now;
             onMatchEnded();

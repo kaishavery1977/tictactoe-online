@@ -31,9 +31,13 @@ jobs:
           mkdir -p .build/test-classes
           javac -d .build/test-classes \
             src/com/neonfuture/tictactoe3d/TicTacToeAI.java \
-            tests/TicTacToeAITest.java
+            src/com/neonfuture/tictactoe3d/TicTacToeRules.java \
+            src/com/neonfuture/tictactoe3d/GameText.java \
+            tests/TicTacToeAITest.java tests/GameTextTest.java
       - name: Run AI unit tests (incl. 200-game perfect-play check)
-        run: java -cp .build/test-classes com.neonfuture.tictactoe3d.TicTacToeAITest
+        run: |
+          java -cp .build/test-classes com.neonfuture.tictactoe3d.TicTacToeAITest
+          java -cp .build/test-classes com.neonfuture.tictactoe3d.GameTextTest
 
   android-compile:
     runs-on: ubuntu-latest

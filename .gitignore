@@ -8,3 +8,4 @@
 !docs/demo.webm
 __pycache__/
 .venv/
+.archive/

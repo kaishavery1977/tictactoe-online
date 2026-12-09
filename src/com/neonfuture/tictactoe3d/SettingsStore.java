@@ -207,19 +207,17 @@ public final class SettingsStore {
                 .apply();
     }
 
+    /** @deprecated Delegates to {@link GameText#sanitizeName(String, String)}. */
     public static String sanitize(String name, String fallback) {
-        if (name == null) return fallback;
-        String t = name.trim();
-        if (t.length() == 0) return fallback;
-        if (t.length() > 12) t = t.substring(0, 12);
-        return t.toUpperCase(java.util.Locale.US);
+        return GameText.sanitizeName(name, fallback);
     }
 
     private static int clamp(int v, int lo, int hi) {
-        return v < lo ? lo : (v > hi ? hi : v);
+        return GameText.clamp(v, lo, hi);
     }
 
+    /** @deprecated Delegates to {@link GameText#clamp01(float)}. */
     public static float clamp01(float v) {
-        return v < 0f ? 0f : (v > 1f ? 1f : v);
+        return GameText.clamp01(v);
     }
 }

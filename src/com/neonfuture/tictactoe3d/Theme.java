@@ -180,9 +180,9 @@ public final class Theme {
         return new float[]{customHue, customSat, customVal, customHueO, customSatO, customValO};
     }
 
-    /** Clamp float to [0, 1]. */
+    /** Clamp float to [0, 1] via the shared text/math helper. */
     private static float clamp01(float v) {
-        return v < 0f ? 0f : (v > 1f ? 1f : v);
+        return GameText.clamp01(v);
     }
 
     /** Set custom HSV values and rebuild theme. */

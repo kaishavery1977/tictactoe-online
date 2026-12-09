@@ -1621,7 +1621,7 @@ public final class GameUiView extends View {
     }
 
     private static float clamp01(float v) {
-        return v < 0f ? 0f : (v > 1f ? 1f : v);
+        return GameText.clamp01(v);
     }
 
     private void text(Canvas c, String str, float x, float baseline, float size, int color,
@@ -2356,9 +2356,6 @@ public final class GameUiView extends View {
     }
 
     private static String formatTime(long ms) {
-        long total = ms / 1000;
-        long m = total / 60;
-        long ss = total % 60;
-        return (m < 10 ? "0" : "") + m + ":" + (ss < 10 ? "0" : "") + ss;
+        return GameText.formatTime(ms);
     }
 }

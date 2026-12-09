@@ -2,6 +2,20 @@
 
 All notable changes to Tic Tac Toe 3D — Neon Future are documented here.
 
+## [Unreleased]
+
+### Added
+- Community health pack: `CONTRIBUTING.md`, `SECURITY.md`,
+  `CODE_OF_CONDUCT.md`, issue templates and a PR template
+- `tests/GameTextTest.java` for the extracted pure helpers (now 33 Java checks in CI)
+
+### Changed
+- Extracted pure board rules into `TicTacToeRules` and formatting helpers
+  into `GameText`; `TicTacToeAI` keeps its public API via delegation, so AI
+  behaviour is unchanged (17/17 AI tests still pass)
+- Removed local-only `.archive/` scratch files from the public repo
+  (kept locally, now git-ignored)
+
 ## [1.0.0] — first public release
 
 Full game published to GitHub together with the previously backend-only repo:

@@ -88,6 +88,8 @@ build pipeline instead of hiding behind a plugin.
   spectator rejection, rematch scoring, token non-leakage, auto-forfeit.
 - `tests/TicTacToeAITest.java` — dependency-free; winner detection, Medium
   tactics, Hard fork defence, perfect-play draw, 200-game unbeaten run.
+- `tests/GameTextTest.java` — clamp/sanitize/timer helpers and the shared
+  `TicTacToeRules` board rules extracted from the AI/UI classes.
 - `.github/workflows/ci.yml` — Python tests on every push/PR; branch
   protection requires the check on `main`.
 - `backend/server.py` hardening is regression-tested: state responses must
