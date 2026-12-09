@@ -391,7 +391,11 @@ Backend environment variables (all optional):
 
 ## 📄 License
 
-MIT — see [`LICENSE`](LICENSE). © 2026 Kais Havery.
+Apache License 2.0 — see [`LICENSE`](LICENSE). © 2026 Kais Havery.
+
+> Note: earlier v1.0.x releases of this repository were published under the
+> MIT License. The Apache License 2.0 terms apply to the current source on
+> `main` going forward.
 
 ## 👨‍💻 Author
 
