@@ -1,7 +1,14 @@
 # 🎮 Tic Tac Toe 3D — Neon Future
 
 <p align="center">
-  <img src="docs/images/menu.png" width="300" alt="Tic Tac Toe 3D — Neon Future main menu">
+  <a href="https://github.com/kaishavery1977">
+    <img src="docs/social-preview.png" width="100%" alt="Tic Tac Toe 3D — Neon Future. Click to view Kais Havery on GitHub.">
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/kaishavery1977"><b>👤 View all my projects on GitHub (@kaishavery1977)</b></a>
+  &nbsp;·&nbsp; <a href="https://github.com/kaishavery1977?tab=repositories">All repositories</a>
 </p>
 
 <p align="center"><b>A native Android 3D tic-tac-toe game with a custom OpenGL ES 3.0 engine,<br>
