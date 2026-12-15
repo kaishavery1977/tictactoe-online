@@ -57,7 +57,7 @@ three AI opponents, pass-and-play, and server-authoritative online multiplayer.<
 - **Security-conscious by design** — tokens never leaked in API responses (regression-tested),
   snapshot files 0600, per-IP throttles, token obfuscated at rest, `allowBackup=false`.
 - **Professional hygiene** — CI (Python + Java tests + Android compile check), CodeQL
-  scanning, Dependabot, branch protection, signed APK/AAB releases, MIT license.
+  scanning, Dependabot, branch protection, signed APK/AAB releases, Apache-2.0 license.
 - **Tiny footprint** — ~113 KB signed APK, zero third-party runtime dependencies.
 
 ---
@@ -128,7 +128,7 @@ leaderboard · resume-last-match after the app closes · procedural music + 11 S
 ## 🚀 Play It
 
 ### Option A — already-built APK (latest release below)
-Grab [**v1.0.0 from GitHub Releases**](https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.1)
+Grab [**v1.0.1 from GitHub Releases**](https://github.com/kaishavery1977/tictactoe-online/releases/tag/v1.0.1)
 (or [download the APK directly](https://github.com/kaishavery1977/tictactoe-online/releases/download/v1.0.1/TicTacToe3D-NeonFuture.apk)).
 The release also contains `TicTacToe3D-NeonFuture-release.aab`, signed with the project's
 release keystore and validated with bundletool, ready for Play Console upload. Then install:
